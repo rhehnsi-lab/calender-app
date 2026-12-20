@@ -13,6 +13,15 @@ export const enventsApi = createApi({
            query: (id) => "/envents/" + id,
         }),
     }),
+    addEvents: builder.mutation({
+        query: (events) => ({
+            url: "/events",
+            method: "POST",
+            body: events,
+        }),
+        invalidatesTags: ["Events"],
+    }),
 });
 
-export const { useGetEnventsQuery, useGetEnventsByIdQuery } = enventsApi;
+
+export const { useGetEnventsQuery, useGetEnventsByIdQuery, useAddEventsMutation, } = enventsApi;

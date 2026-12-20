@@ -1,17 +1,21 @@
 import { useState } from "react";
-
+import { useAddEventsMutation } from "../app/enventsApi";
 export default function EventForm({ selectedDate }) {
   const [title, setTitle] = useState("");
   const [message, setMessage] = useState("");
 
   // TODO 4: החליפי את שתי השורות הבאות ב-useAddEventMutation
-  const isLoading = false;
-  const isError = false;
+
+  const [isError,{isLoading}]=useAddEventsMutation
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setMessage("");
-    if (!title.trim()) return;
+    try{
+      await
+        setMessage(newEvent).unwrap();
+    }
+    catch (isError) 
+    {}
 
     const newEvent = {
       title: title.trim(),
