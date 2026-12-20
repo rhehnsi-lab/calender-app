@@ -1,10 +1,10 @@
 import { configureStore } from "@reduxjs/toolkit";
-import { enventsApi } from "./enventsApi"
+import { eventsApi } from "./enventsApi"
 
 export const store = configureStore({
     reducer: {
-        [enventsApi.reducerPath]: enventsApi.reducer,
+        [eventsApi.reducerPath]: eventsApi.reducer,
     },
     middleware: (getDefaultMiddleware) =>
-        getDefaultMiddleware().concat(enventsApi.middleware),
+        getDefaultMiddleware().concat(eventsApi.middleware),
 });

@@ -6,13 +6,13 @@ export default function EventForm({ selectedDate }) {
 
   // TODO 4: החליפי את שתי השורות הבאות ב-useAddEventMutation
 
-  const [isError,{isLoading}]=useAddEventsMutation
+  const [addEvents, { isLoading,isError}]=useAddEventsMutation();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     try{
       await
-        setMessage(newEvent).unwrap();
+        addEvents(newEvent).unwrap();
     }
     catch (isError) 
     {}

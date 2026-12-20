@@ -1,18 +1,27 @@
-import { createApi,fetchBaseQuery } from "@reduxjs/toolkit/query";
 
-export const enventsApi = createApi({
-    reducerPath: "enventsApi",
-    baseQuery: fetchBaseQuery({
+import { createApi,fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+const API_KEY = "Riki";
+export const eventsApi = createApi({
+    reducerPath: "eventsApi",
+    baseQuery:fetchBaseQuery({
         baseUrl: "https://adi-teacher-api.onrender.com",
-    }),
+        prepareHeaders: (headers) => {
+            headers.set("x-api-key", API_KEY);
+            return headers;
+        },
+    }),  
+ 
+    tagTypes: ["Events"],
     endpoints: (builder) => ({
-        getEnvents: builder.query({
-            query: () => "/envents?limit=12",
+
+        getEvents: builder.query({
+            query: () => "/events?limit=12",
+            providesTags:["Events"]
         }),
-       getEnventsById: builder.query({
-           query: (id) => "/envents/" + id,
+       getEventsById: builder.query({
+           query: (id) => "/events/" + id,
         }),
-    }),
+   
     addEvents: builder.mutation({
         query: (events) => ({
             url: "/events",
@@ -21,7 +30,7 @@ export const enventsApi = createApi({
         }),
         invalidatesTags: ["Events"],
     }),
+})
 });
 
-
-export const { useGetEnventsQuery, useGetEnventsByIdQuery, useAddEventsMutation, } = enventsApi;
+export const { useGetEventsQuery, useGetEventsByIdQuery, useAddEventsMutation, } = eventsApi;
